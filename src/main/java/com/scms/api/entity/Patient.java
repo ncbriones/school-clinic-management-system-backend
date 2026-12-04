@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,8 +18,8 @@ public class Patient {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "id_number", nullable = false, unique = true)
-    private String idNumber;
+    @Column(name = "contact_number", nullable = false, unique = true)
+    private String patientContactNumber;
 
     @Column(name = "first_name", nullable = false)
     private String firstName;
@@ -28,6 +29,12 @@ public class Patient {
 
     @Column(name = "gender")
     private String gender;
+
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
+
+    @Column(name = "emergency_contact")
+    private String emergencyContactNumber;
 
     @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL)
     private List<Consultation> consultations = new ArrayList<>();
