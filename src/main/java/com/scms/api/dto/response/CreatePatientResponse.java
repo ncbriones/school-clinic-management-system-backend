@@ -1,10 +1,14 @@
 package com.scms.api.dto.response;
 
+import java.time.LocalDate;
+
 public record CreatePatientResponse(
         Long id,
-        String idNumber,
+        String patientContactNumber,
         String firstName,
         String lastName,
-        String gender
+        String gender,
+        LocalDate dateOfBirth,
+        String emergencyContactNumber
 ) {
 }
