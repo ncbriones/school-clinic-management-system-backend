@@ -24,13 +24,15 @@ public class PatientService {
     }
 
     public CreatePatientResponse createPatient(CreatePatientRequest request) {
-        return getPatientByIdNumber(request.idNumber())
+        return getPatientByContactNumber(request.patientContactNumber())
                 .map(existingPatient -> new CreatePatientResponse(
                         existingPatient.getId(),
-                        existingPatient.getIdNumber(),
+                        existingPatient.getPatientContactNumber(),
                         existingPatient.getFirstName(),
                         existingPatient.getLastName(),
-                        existingPatient.getGender()
+                        existingPatient.getGender(),
+                        existingPatient.getDateOfBirth(),
+                        existingPatient.getEmergencyContactNumber()
                 ))
                 .orElseGet(() -> addPatient(request));
     }
@@ -40,29 +42,33 @@ public class PatientService {
                 .orElseThrow(() -> new EntityNotFoundException("Patient with ID " + id + " not found."));
     }
 
-    public Optional<Patient> getPatientByIdNumber(String idNumber) {
-        if (idNumber == null || idNumber.isEmpty()) {
+    public Optional<Patient> getPatientByContactNumber(String contactNumber) {
+        if (contactNumber == null || contactNumber.isEmpty()) {
             return Optional.empty();
         }
-        return patientRepository.findByIdNumber(idNumber.trim());
+        return patientRepository.findByPatientContactNumber(contactNumber.trim());
     }
 
     public CreatePatientResponse addPatient(CreatePatientRequest request) {
         Patient patient = new Patient();
 
-        patient.setIdNumber(request.idNumber().trim());
+        patient.setPatientContactNumber(request.patientContactNumber().trim());
         patient.setFirstName(request.firstName().trim());
         patient.setLastName(request.lastName().trim());
         patient.setGender(request.gender().trim());
+        patient.setDateOfBirth(request.dateOfBirth());
+        patient.setEmergencyContactNumber(request.emergencyContactNumber().trim());
 
         Patient savedPatient = patientRepository.save(patient);
 
         return new CreatePatientResponse(
                 savedPatient.getId(),
-                savedPatient.getIdNumber(),
+                savedPatient.getPatientContactNumber(),
                 savedPatient.getFirstName(),
                 savedPatient.getLastName(),
-                savedPatient.getGender()
+                savedPatient.getGender(),
+                savedPatient.getDateOfBirth(),
+                savedPatient.getEmergencyContactNumber()
         );
     }
 }
